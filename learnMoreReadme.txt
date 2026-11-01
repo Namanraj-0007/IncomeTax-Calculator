@@ -1,66 +1,62 @@
-Tax reforms in India
+========================================================================================
+ 🇮🇳 COMPREHENSIVE INDIAN INCOME TAX GUIDE - FY 2024-25 & FY 2025-26 (AY 2025-26)
+========================================================================================
 
-Why 2 Types of Taxes ?
+©️ Made By Namandip Raj
 
-The Budget 2020 saw the finance minister Mrs. Nirmala Sitharaman announced a new tax regime with more tax slabs and lower tax rates.
-This was long demanded by most taxpayers and economists but it came with the catch of removal of all the deductions and exemptions that
-were available under the old tax regime.To add to this confusion, the finance minister gave taxpayers a choice between the
-new regime and the existing one, leaving it to them to decide which they would like to opt for.
-All these factors acting together,instead of tax laws getting simpler, they are now became more complex.
+1. WHY TWO TAX REGIMES IN INDIA?
+   In Budget 2020, a concessional New Tax Regime was introduced with more tax slabs and
+   lower rates, in exchange for forgoing most exemptions and deductions.
+   In Budget 2023 and the landmark Budget 2024 (Finance Act 2024), the Government made the
+   New Tax Regime the default regime and significantly increased its benefits to make it
+   overwhelmingly favorable for the majority of Indian taxpayers.
 
-What the new tax regime provides ?
+2. MAJOR BUDGET 2024 REFORMS (EFFECTIVE FY 2024-25 / AY 2025-26):
+   - Standard Deduction Increased: Raised from ₹50,000 to ₹75,000 for salaried employees
+     in the New Tax Regime! (Old Regime remains at ₹50,000).
+   - Revised New Tax Regime Slabs:
+       * Up to ₹3,00,000         : NIL (0%)
+       * ₹3,00,001 to ₹7,00,000   : 5%
+       * ₹7,00,001 to ₹10,00,000  : 10%
+       * ₹10,00,001 to ₹12,00,000 : 15%
+       * ₹12,00,001 to ₹15,00,000 : 20%
+       * Above ₹15,00,000        : 30%
+   - Full Tax Rebate under Section 87A:
+       * Taxable income up to ₹7,00,000 attracts ZERO TAX.
+       * With the ₹75,000 Standard Deduction, salaried taxpayers earning up to ₹7,75,000
+         pay ZERO INCOME TAX under the New Regime!
+   - Section 87A Marginal Relief:
+       * If taxable income slightly exceeds ₹7,00,000 (e.g. ₹7,05,000), marginal relief
+         ensures the tax payable never exceeds the income earned above ₹7,00,000.
+   - Surcharge Cap: Surcharge under New Regime is capped at 25% (down from 37% in Old Regime).
 
-The option of new tax regime is available to all individuals and HUFs. This is optional. Under the new tax regime tax is payable at lower 
-slab rates on the income up to Rs. 15 lakh as compared to old regime. Under the new regime tax slabs rates of 5%, 10%, 15%, 20% and 25% 
-are applicable on each successive increase of Rs. 2.50 lakh starting from the basic exemption of Rs. 2.5 lakh till 15 lakhs of total income.
+3. OLD TAX REGIME (STILL AVAILABLE AS AN OPTION):
+   - Tax Slabs:
+       * Up to ₹2,50,000          : NIL (₹3L for Seniors 60-80; ₹5L for Super Seniors 80+)
+       * ₹2,50,001 to ₹5,00,000   : 5%
+       * ₹5,00,001 to ₹10,00,000  : 20%
+       * Above ₹10,00,000         : 30%
+   - Section 87A Rebate: Zero tax if taxable income is up to ₹5,00,000.
+   - Requires substantial deductions (typically ₹3.5L to ₹4.5L+) to beat the New Regime.
 
-If you wish to opt for the new tax regime you have to forgo various tax deductions and exemptions otherwise available under old regime.
-Under the new tax regime, salaried people cannot avail major benefits of items like standard deduction, House Rent Allowance (HRA),
- Leave Travel Assistance (LTA) and even some of the allowances allowed for performing duties. Various deductions like those available under 
-Section 80 C (comprised of various items like EPF, LIP, School Fee, PPF, NSC, ELSS, home loan repayment etc.) , 80D (for health insurance premiums) , 
-80 CCD(1) & 80 CCD(1B) (for NPS) will also not be available to both categories of taxpayer i.e. salaried and self-employed. You also forfeit
- the claim for home loan interest for self-occupied as well as to set off or carry forward the loss in respect of let out property.
- You also will not be able to set off any brought forward losses against current income under new scheme.
-Likewise retired senior citizen cannot claim standard deduction against pension received by them in respect of their past employment.
- Deduction up to Rs. 50,000 available to senior citizen for interest from post office and banks u/s 80TTB will also not be available.
+4. MAJOR TAX DEDUCTIONS & EXEMPTIONS UNDER OLD REGIME:
+   - Section 80C: Up to ₹1,50,000 (EPF, PPF, ELSS, Life Insurance, Home Loan Principal, Tuition fees).
+   - Section 80CCD(1B): Additional ₹50,000 exclusive deduction for NPS Tier 1.
+   - Section 80CCD(2): Employer NPS contribution up to 14% (Govt) or 10% (Private) of Basic salary
+     (Allowed in BOTH Old and New Regimes!).
+   - Section 80D: Health insurance premium (₹25,000 self/family + ₹25,000/₹50,000 for parents).
+   - Section 24(b): Up to ₹2,00,000 home loan interest deduction on self-occupied house property.
+   - Section 10(13A): House Rent Allowance (HRA) exemption based on rent paid.
+   - Section 80E: 100% deduction on interest paid on higher education loans (no monetary cap).
+   - Section 80TTA/80TTB: Savings account interest deduction (₹10k for general, ₹50k for senior citizens).
 
-How the scheme works ?
-As one can claim various exemptions and deduction and the composition of these tax benefits widely differ from person to person, 
-a readymade comparative calculation chart cannot be given as to depict which regime is beneficial. However, looking at the tax 
-benefits which majority of the taxpayer have to forgo, the benefits available with existing regime outweigh the benefits of 
-lower rates of tax by migrating to new regime. Let us try to understand the implications with examples.
+5. HOW TO CHOOSE BETWEEN OLD AND NEW REGIMES:
+   - Calculate your total eligible deductions under Old Regime (HRA + 80C + 80CCD(1B) + 80D + Sec 24b).
+   - Check the Break-Even Deduction point in the Smart Tax Advisor tab of this application.
+   - If your total deductions exceed the break-even threshold, Old Regime will save you more tax.
+   - If your deductions are below the break-even threshold, New Regime gives you more in-hand salary
+     without locking your money into mandatory long-term lock-in investments!
 
-First let us take case of a salaried person. Since majority of salaried either claim benefit of HRA for rent paid or in all
- probability would have bought a house with home loan. Presuming he has bought a house with home loan, he has to forgo home 
-loan benefits for interest as well as principal repayment for 3.50 lakh taken together comprised of 1.50 lakh under Section 80C 
-for principal prepayment and Rs. 2 lakh for home loan interest for self-occupied house property. After taking into account the 
-fact that he also will have to forgo standard deduction of Rs. 50,000/-, he will have to forgo to deduction of Rs. 4,00,000/-
- resulting in tax impact of Rs. 80,000 if he is in 20% tax slab having income between ₹5 lakh to 10 lakh. The net tax benefit 
-forgone is higher than the tax liability of Rs. 62,500 under new scheme. For those in 30% tax slab the tax effect of the benefit 
-forgone @ 30% would be 1.20 lakh against the tax saving of Rs. 37,500 accruing by opting for new regime.
-
-Now let us take an example for a self-employed person who can avail full deduction under Section 80 C for Rs. 1.50 lakh and 
-for Rs. 50,000/- under Section 80CCD(1B) for contribution towards National Pension System for easy understanding of both the regimes. 
-Presuming aggregate income of Rs. 7 lakhs he will have a tax liability of Rs. 32,500/- under new tax regime. However if he is able to 
-claim deduction of Rs. 2 lakhs explained above he will be able to reduce his total income to 5 lakhs on which he will not have to pay
- any tax due to rebate of Rs. 12,500 available u/s 87A. By investing two lakh rupees one can save Rs. 32,500 of tax under the old regime.
-
-Why will people not opt for new tax regime ?
-Since salaried have to forgo various benefits like standard deduction, HRA, LTA and there would be many mandatory items like employee 
-provident fund contribution, life insurance premium, school fee, home loan principal repayment, it will make sense for most of the salaried 
-to stay with old regime. Even for self employed tax payers who have a home loan running it does not make any sense to switch to the new regime.
-
-In my opinion the new tax regime is only useful for those who have liquidity problem and are not able to avail full benefits of Section 80 C 
-and who do not have any health insurance as well as do not have any home loan running. The new regime may be suitable for only a handful of 
-self-employed or an HUF for which rebate under Section 87A is not available.
-
-Switching from one regime to another
-The salaried have the option to choose between both the regimes every year. Even if you have opted a particular tax regime with your employer, 
-you can still choose the other regime while filing your ITR in case the other option seems more beneficial to you while computing the tax 
-liability at the time of filing the ITR.
-
-Please note that the self-employed do not have the choice to come back to old tax regime once the new one is opted unless they stop having 
-business income. So the person with business income has to be vary careful while migrating to new regime as it is only one way journey for them.
-
-Whether the new scheme works for you or the old one will depend on composition of your income and deductions available and one will have to
- take decision based on his circumstances.
+========================================================================================
+Designed & Maintained with ❤️ by Namandip Raj
+========================================================================================

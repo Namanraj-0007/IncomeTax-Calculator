@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Exported files & outputs
+*.pdf
+*.xlsx
+*.json
+!Tax_Profile.json
+
+# IDEs
+.vscode/
+.idea/
+

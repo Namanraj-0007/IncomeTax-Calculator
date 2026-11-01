@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Tax Calculator | FY 2024-25 & FY 2025-26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card-bg: rgba(16, 24, 40, 0.85);
+      --card-border: rgba(56, 189, 248, 0.25);
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.08);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.3);
+      --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.3);
+      --violet: #a855f7;
+      --well-bg: rgba(7, 11, 20, 0.9);
+      --radius: 16px;
+    }
+
+    [data-theme="cyberpunk"] {
+      --bg: #050508;
+      --card-bg: rgba(18, 18, 28, 0.9);
+      --card-border: rgba(0, 240, 255, 0.35);
+      --card-shadow: 0 25px 50px -12px rgba(0, 240, 255, 0.2);
+      --accent: #00f0ff;
+      --accent-glow: rgba(0, 240, 255, 0.55);
+      --emerald: #00ff66;
+      --emerald-glow: rgba(0, 255, 102, 0.4);
+      --rose: #ff0055;
+    }
+
+    [data-theme="emerald"] {
+      --bg: #03120b;
+      --card-bg: rgba(8, 30, 20, 0.9);
+      --card-border: rgba(16, 185, 129, 0.35);
+      --card-shadow: 0 20px 45px -12px rgba(16, 185, 129, 0.25);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.45);
+      --emerald: #34d399;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(203, 213, 225, 0.9);
+      --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --well-bg: #f1f5f9;
+      --emerald: #059669;
+      --rose: #dc2626;
+      --amber: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* 4K Container */
+    .container {
+      max-width: 1650px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 26px;
+      margin-bottom: 22px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge-4k {
+      background: linear-gradient(135deg, #0284c7, var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font-family: inherit;
+      border: none;
+      outline: none;
+    }
+
+    .theme-select {
+      background: var(--well-bg);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: var(--well-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--card-bg);
+      border-color: var(--accent);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--emerald-glow);
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--emerald-glow);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent);
+    }
+
+    /* Tab Contents */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 22px;
+    }
+
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-2, .grid-2-equal, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* 3D Glass Cards */
+    .card-3d {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transform-style: preserve-3d;
+      margin-bottom: 20px;
+    }
+
+    .card-3d:hover {
+      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.8), 0 0 30px var(--accent-glow);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+    }
+
+    /* Presets Chips */
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background: var(--well-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .input-box {
+      width: 100%;
+      background: var(--well-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    /* 3D Slider */
+    .slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--well-bg);
+      outline: none;
+      -webkit-appearance: none;
+      margin: 12px 0 16px;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--accent-glow);
+      transition: transform 0.15s ease;
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* Winner Hero Card */
+    .winner-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 78, 59, 0.45));
+      border: 1px solid var(--emerald);
+      padding: 16px 22px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px var(--emerald-glow);
+    }
+
+    .winner-banner.old-win {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(120, 53, 15, 0.45));
+      border-color: var(--amber);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+    }
+
+    .winner-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .winner-savings {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--emerald);
+    }
+
+    /* Side-by-Side Comparison Pods */
+    .regime-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .regime-pod {
+      background: var(--well-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .regime-pod.winner {
+      border-color: var(--emerald);
+      box-shadow: 0 0 20px var(--emerald-glow);
+    }
+
+    .regime-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .regime-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .regime-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-row.total {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .mono-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    .val-accent { color: var(--accent); }
+    .val-emerald { color: var(--emerald); }
+    .val-rose { color: var(--rose); }
+    .val-amber { color: var(--amber); }
+
+    /* Monthly In-Hand Highlight Box */
+    .inhand-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Charts Container */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      margin-top: 16px;
+    }
+
+    /* Callout & Advisor Boxes */
+    .advisor-card {
+      background: var(--well-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .advisor-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .advisor-content h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .advisor-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Salary Slip Table */
+    .salary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .salary-table th, .salary-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+    }
+
+    .salary-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .salary-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 8px;
+    }
+
+    .sub-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Action Footer */
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--emerald);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top 4K Header -->
+  <header>
+    <div class="brand">
+      <span class="badge-4k">4K • 3D</span>
+      <div>
+        <div class="brand-title">Income Tax Calculator</div>
+        <div class="brand-sub">Union Budget 2024 (Finance Act 2024) | FY 2024-25 & FY 2025-26 | ©️ Made By Namandip Raj</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <select class="theme-select" id="themeSelect" onchange="changeTheme(this.value)">
+        <option value="sapphire">🌌 3D Sapphire Dark</option>
+        <option value="cyberpunk">💎 3D Cyberpunk Neon</option>
+        <option value="emerald">🌲 3D Emerald Forest</option>
+        <option value="light">☀️ Studio Platinum (Light)</option>
+      </select>
+      <button class="btn btn-outline" onclick="copySummary()">📋 Copy Summary</button>
+      <button class="btn btn-accent" onclick="exportPDF()">📄 Download PDF Report</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('dashboard', this)">📊 Live Comparison Dashboard</button>
+    <button class="tab-btn" onclick="switchTab('deductions', this)">📝 Deductions & HRA Studio</button>
+    <button class="tab-btn" onclick="switchTab('capital_gains', this)">📈 Capital Gains (Budget '24)</button>
+    <button class="tab-btn" onclick="switchTab('presumptive', this)">💼 Freelancer / 44ADA</button>
+    <button class="tab-btn" onclick="switchTab('advisor', this)">🛡️ Legal Tax Saver & Advisor</button>
+    <button class="tab-btn" onclick="switchTab('salary', this)">🏢 CTC to In-Hand Analyzer</button>
+    <button class="tab-btn" onclick="switchTab('wealth', this)">💰 Wealth Calculators (SIP/NPS)</button>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 1: 3D LIVE COMPARISON DASHBOARD                           -->
+  <!-- ============================================================== -->
+  <div id="tab-dashboard" class="tab-content active">
+    <div class="grid-2">
+      <!-- Left Card: Inputs & Sliders -->
+      <div class="card-3d">
+        <div class="card-title">⚡ Income & Tax Parameters</div>
+
+        <!-- Presets -->
+        <div class="form-label"><span>Quick Personas</span></div>
+        <div class="chips-group">
+          <button class="chip" onclick="loadPersona(600000, 50000)">🎓 Fresher (₹6L)</button>
+          <button class="chip active" onclick="loadPersona(1500000, 225000)">💼 Mid-Tech (₹15L)</button>
+          <button class="chip" onclick="loadPersona(3000000, 350000)">🚀 Senior Lead (₹30L)</button>
+          <button class="chip" onclick="loadPersona(7500000, 450000)">👑 Executive (₹75L)</button>
+        </div>
+
+        <!-- Gross Income -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Gross Annual Income (₹)</span>
+            <span class="mono-val val-accent" id="lblIncomeFormatted">₹15,00,000</span>
+          </div>
+          <input type="number" id="txtIncome" class="input-box" value="1500000" oninput="onIncomeInput(this.value)">
+          <input type="range" id="rngIncome" class="slider" min="100000" max="10000000" step="50000" value="1500000" oninput="onSliderChange(this.value)">
+
+          <div class="chips-group">
+            <button class="chip" onclick="setIncome(500000)">₹5L</button>
+            <button class="chip" onclick="setIncome(775000)">₹7.75L (Tax-Free)</button>
+            <button class="chip" onclick="setIncome(1000000)">₹10L</button>
+            <button class="chip" onclick="setIncome(1250000)">₹12.5L</button>
+            <button class="chip" onclick="setIncome(1500000)">₹15L</button>
+            <button class="chip" onclick="setIncome(2000000)">₹20L</button>
+            <button class="chip" onclick="setIncome(3000000)">₹30L</button>
+            <button class="chip" onclick="setIncome(5000000)">₹50L</button>
+          </div>
+        </div>
+
+        <!-- Total Deductions -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Total Deductions for Old Regime (80C, 80D, HRA)</span>
+            <span class="mono-val" id="lblDedFormatted">₹2,25,000</span>
+          </div>
+          <input type="number" id="txtDeductions" class="input-box" value="225000" oninput="onDeductionInput(this.value)">
+          <button class="btn btn-outline" style="width: 100%; margin-top: 8px;" onclick="switchTab('deductions')">📝 Open Detailed Deductions & HRA Studio ➔</button>
+        </div>
+
+        <!-- Taxpayer category -->
+        <div class="form-group">
+          <div class="form-label"><span>Taxpayer Category</span></div>
+          <select id="selCategory" class="theme-select" style="width: 100%;" onchange="recalculate()">
+            <option value="salaried">Salaried Employee (₹75k New / ₹50k Old Std Ded)</option>
+            <option value="self_employed">Self-Employed / Business (No Std Ded)</option>
+            <option value="senior">Senior Citizen (60-80 yrs, ₹3L Old exemption)</option>
+            <option value="super_senior">Super Senior Citizen (80+ yrs, ₹5L Old exemption)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right Card: 3D Comparison Dashboard & Charts -->
+      <div class="card-3d">
+        <!-- Winner Announcement -->
+        <div class="winner-banner" id="winnerBanner">
+          <div>
+            <div class="winner-title" id="winnerTitle">⭐ NEW TAX REGIME WINS!</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="winnerDesc">Budget 2024 revised slabs maximize your take-home pay.</div>
+          </div>
+          <div class="winner-savings" id="winnerSavings">Save ₹38,400</div>
+        </div>
+
+        <!-- Pods -->
+        <div class="regime-grid">
+          <!-- Old Regime Pod -->
+          <div class="regime-pod" id="podOld">
+            <div class="regime-header">
+              <span class="regime-name">🏛️ Old Regime</span>
+              <span class="regime-badge" id="badgeOld" style="display:none;">WINNER</span>
+            </div>
+            <div class="stat-row"><span>Standard Deduction:</span><span class="mono-val" id="oldStdDed">₹50,000</span></div>
+            <div class="stat-row"><span>Chapter VI-A Deductions:</span><span class="mono-val" id="oldOtherDed">₹2,25,000</span></div>
+            <div class="stat-row"><span>Net Taxable Income:</span><span class="mono-val" id="oldTaxable">₹12,25,000</span></div>
+            <div class="stat-row"><span>Slab Tax:</span><span class="mono-val" id="oldSlabTax">₹1,72,500</span></div>
+            <div class="stat-row"><span>Section 87A Rebate:</span><span class="mono-val val-emerald" id="oldRebate">₹0</span></div>
+            <div class="stat-row"><span>Surcharge & Cess (4%):</span><span class="mono-val" id="oldCess">₹6,900</span></div>
+            <div class="stat-row total"><span>Total Tax Payable:</span><span class="mono-val val-rose" id="oldTotalTax">₹1,79,400</span></div>
+            <div class="inhand-box">
+              <span style="font-size: 0.8rem; font-weight: 700;">Monthly In-Hand:</span>
+              <span class="mono-val val-accent" id="oldMonthlyHand">₹1,10,050/mo</span>
+            </div>
+          </div>
+
+          <!-- New Regime Pod -->
+          <div class="regime-pod winner" id="podNew">
+            <div class="regime-header">
+              <span class="regime-name">✨ New Regime (Budget '24)</span>
+              <span class="regime-badge" id="badgeNew">WINNER</span>
+            </div>
+            <div class="stat-row"><span>Standard Deduction (₹75k):</span><span class="mono-val" id="newStdDed">₹75,000</span></div>
+            <div class="stat-row"><span>Allowable Deductions:</span><span class="mono-val" id="newOtherDed">₹0</span></div>
+            <div class="stat-row"><span>Net Taxable Income:</span><span class="mono-val" id="newTaxable">₹14,25,000</span></div>
+            <div class="stat-row"><span>Slab Tax:</span><span class="mono-val" id="newSlabTax">₹1,35,000</span></div>
+            <div class="stat-row"><span>Section 87A Rebate:</span><span class="mono-val val-emerald" id="newRebate">₹0</span></div>
+            <div class="stat-row"><span>Surcharge & Cess (4%):</span><span class="mono-val" id="newCess">₹5,400</span></div>
+            <div class="stat-row total"><span>Total Tax Payable:</span><span class="mono-val val-emerald" id="newTotalTax">₹1,40,400</span></div>
+            <div class="inhand-box" style="border-color: var(--emerald);">
+              <span style="font-size: 0.8rem; font-weight: 700;">Monthly In-Hand:</span>
+              <span class="mono-val val-emerald" id="newMonthlyHand">₹1,13,300/mo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D/Fintech Chart -->
+        <div class="chart-container">
+          <canvas id="chartTaxComparison"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 2: DEDUCTIONS & HRA STUDIO                                -->
+  <!-- ============================================================== -->
+  <div id="tab-deductions" class="tab-content">
+    <div class="grid-2-equal">
+      <!-- Deductions Input Card -->
+      <div class="card-3d">
+        <div class="card-title">📝 Chapter VI-A & Housing Deductions</div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Section 80C (PPF, ELSS, EPF, Life Insurance, Tuition) [Max ₹1.5L]</span></div>
+          <input type="number" id="ded_80c" class="input-box" value="150000" oninput="calculateDeductionStudio()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Section 80CCD(1B) Additional NPS Contribution [Max ₹50,000]</span></div>
+          <input type="number" id="ded_80ccd" class="input-box" value="50000" oninput="calculateDeductionStudio()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Section 80D Health Insurance (Self & Parents) [Max ₹75,000]</span></div>
+          <input type="number" id="ded_80d" class="input-box" value="25000" oninput="calculateDeductionStudio()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Section 24(b) Home Loan Interest (Self-Occupied) [Max ₹2,00,000]</span></div>
+          <input type="number" id="ded_24b" class="input-box" value="0" oninput="calculateDeductionStudio()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Section 80E Education Loan Interest (No Cap)</span></div>
+          <input type="number" id="ded_80e" class="input-box" value="0" oninput="calculateDeductionStudio()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Section 80G Charitable Donations / 80TTA Savings Interest</span></div>
+          <input type="number" id="ded_other" class="input-box" value="0" oninput="calculateDeductionStudio()">
+        </div>
+      </div>
+
+      <!-- HRA Exemption Calculator Card -->
+      <div class="card-3d">
+        <div class="card-title">🏠 HRA Exemption Calculator (Section 10(13A))</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+          Calculates statutory tax-exempt HRA (least of: actual HRA, rent minus 10% of basic, or 50%/40% of basic).
+        </p>
+
+        <div class="form-group">
+          <div class="form-label"><span>Annual Basic Salary (₹)</span></div>
+          <input type="number" id="hra_basic" class="input-box" value="700000" oninput="calculateHraExemption()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Annual HRA Received (₹)</span></div>
+          <input type="number" id="hra_received" class="input-box" value="280000" oninput="calculateHraExemption()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Total Annual Rent Paid (₹)</span></div>
+          <input type="number" id="hra_rent" class="input-box" value="240000" oninput="calculateHraExemption()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>City Classification</span></div>
+          <select id="hra_city" class="theme-select" style="width: 100%;" onchange="calculateHraExemption()">
+            <option value="0.50">Metro City (Delhi, Mumbai, Kolkata, Chennai) - 50%</option>
+            <option value="0.40">Non-Metro City - 40%</option>
+          </select>
+        </div>
+
+        <!-- HRA Output Summary -->
+        <div class="regime-pod winner" style="margin-top: 16px;">
+          <div class="stat-row"><span>Statutory Exempt HRA:</span><span class="mono-val val-emerald" id="lblHraExempt">₹1,70,000</span></div>
+          <div class="stat-row"><span>Taxable HRA:</span><span class="mono-val val-rose" id="lblHraTaxable">₹1,10,000</span></div>
+          <div class="stat-row total"><span>Total Claimable Deductions:</span><span class="mono-val val-accent" id="lblTotalDeductionsClaim">₹3,95,000</span></div>
+        </div>
+
+        <button class="btn btn-emerald" style="width: 100%; margin-top: 16px;" onclick="applyDeductionsToDashboard()">
+          ⚡ Apply Deductions & Sync With Dashboard ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 3: CAPITAL GAINS (BUDGET 2024)                            -->
+  <!-- ============================================================== -->
+  <div id="tab-capital_gains" class="tab-content">
+    <div class="grid-2-equal">
+      <div class="card-3d">
+        <div class="card-title">📈 Union Budget 2024 Capital Gains Studio</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+          Updated with Finance Act 2024 rates effective July 23, 2024: Equity STCG 20%, LTCG 12.5% (>₹1.25L exemption), Property LTCG 12.5%.
+        </p>
+
+        <div class="form-group">
+          <div class="form-label"><span>Listed Equity / Mutual Fund STCG (₹) [Rate: 20%]</span></div>
+          <input type="number" id="cg_stcg" class="input-box" value="100000" oninput="calculateCapitalGains()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Listed Equity / Mutual Fund LTCG (₹) [Rate: 12.5% > ₹1.25L]</span></div>
+          <input type="number" id="cg_ltcg" class="input-box" value="250000" oninput="calculateCapitalGains()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Real Estate / Property LTCG (₹) [Rate: 12.5%]</span></div>
+          <input type="number" id="cg_property" class="input-box" value="0" oninput="calculateCapitalGains()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Debt Funds / Unlisted Assets Gains (₹) [Rate: Slab/12.5%]</span></div>
+          <input type="number" id="cg_debt" class="input-box" value="0" oninput="calculateCapitalGains()">
+        </div>
+      </div>
+
+      <div class="card-3d">
+        <div class="card-title">🧾 Capital Gains Tax Computation</div>
+
+        <div class="regime-pod" style="margin-bottom: 16px;">
+          <div class="stat-row"><span>STCG Tax (@ 20%):</span><span class="mono-val" id="cg_tax_stcg">₹20,000</span></div>
+          <div class="stat-row"><span>LTCG Exemption (Budget '24):</span><span class="mono-val val-emerald">- ₹1,25,000</span></div>
+          <div class="stat-row"><span>Taxable Equity LTCG:</span><span class="mono-val" id="cg_taxable_ltcg">₹1,25,000</span></div>
+          <div class="stat-row"><span>Equity LTCG Tax (@ 12.5%):</span><span class="mono-val" id="cg_tax_ltcg">₹15,625</span></div>
+          <div class="stat-row"><span>Property LTCG Tax (@ 12.5%):</span><span class="mono-val" id="cg_tax_prop">₹0</span></div>
+          <div class="stat-row"><span>Health & Education Cess (4%):</span><span class="mono-val" id="cg_cess">₹1,425</span></div>
+          <div class="stat-row total"><span>Total Capital Gains Tax:</span><span class="mono-val val-rose" id="cg_total_tax">₹37,050</span></div>
+          <div class="inhand-box" style="border-color: var(--emerald); margin-top: 14px;">
+            <span style="font-weight: 700;">Net Post-Tax Profit In Hand:</span>
+            <span class="mono-val val-emerald" id="cg_net_profit">₹3,12,950</span>
+          </div>
+        </div>
+
+        <div class="advisor-card">
+          <div class="advisor-icon">💡</div>
+          <div class="advisor-content">
+            <h4>Budget 2024 LTCG Exemption Advantage</h4>
+            <p>The annual tax-free LTCG exemption was raised from ₹1,00,000 to ₹1,25,000. You save an extra ₹3,125 purely from this revised threshold!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 4: FREELANCER / SECTION 44ADA                             -->
+  <!-- ============================================================== -->
+  <div id="tab-presumptive" class="tab-content">
+    <div class="grid-2-equal">
+      <div class="card-3d">
+        <div class="card-title">💼 Section 44ADA & 44AD Presumptive Taxation</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+          For Freelancers, Tech Consultants, Doctors, Lawyers, CA professionals (Sec 44ADA up to ₹75 Lakhs) & Small Businesses (Sec 44AD up to ₹3 Crores). No books of accounts or tax audit required!
+        </p>
+
+        <div class="form-group">
+          <div class="form-label"><span>Taxation Scheme</span></div>
+          <select id="presumptive_scheme" class="theme-select" style="width: 100%;" onchange="calculatePresumptive()">
+            <option value="44ada">Section 44ADA: Professionals & Freelancers (50% deemed profit)</option>
+            <option value="44ad_digital">Section 44AD: Small Business - Digital Payments (6% deemed profit)</option>
+            <option value="44ad_cash">Section 44AD: Small Business - Cash Receipts (8% deemed profit)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Gross Annual Professional Receipts / Turnover (₹)</span></div>
+          <input type="number" id="presumptive_receipts" class="input-box" value="2500000" oninput="calculatePresumptive()">
+          <input type="range" id="rngPresumptive" class="slider" min="500000" max="7500000" step="50000" value="2500000" oninput="onPresumptiveSlider(this.value)">
+        </div>
+
+        <div class="chips-group">
+          <button class="chip" onclick="setPresumptive(1000000)">₹10L</button>
+          <button class="chip" onclick="setPresumptive(2000000)">₹20L</button>
+          <button class="chip" onclick="setPresumptive(3500000)">₹35L</button>
+          <button class="chip" onclick="setPresumptive(5000000)">₹50L</button>
+          <button class="chip" onclick="setPresumptive(7500000)">₹75L (Max 44ADA)</button>
+        </div>
+      </div>
+
+      <div class="card-3d">
+        <div class="card-title">📊 Presumptive Tax & Compliance Savings</div>
+
+        <div class="regime-pod winner" style="margin-bottom: 16px;">
+          <div class="stat-row"><span>Gross Receipts:</span><span class="mono-val val-accent" id="presumptive_gross">₹25,00,000</span></div>
+          <div class="stat-row"><span>Deemed Business Expenses (50%):</span><span class="mono-val val-emerald" id="presumptive_exp">- ₹12,50,000</span></div>
+          <div class="stat-row"><span>Taxable Presumptive Income:</span><span class="mono-val" id="presumptive_taxable">₹12,50,000</span></div>
+          <div class="stat-row"><span>New Regime Tax on Deemed Income:</span><span class="mono-val val-emerald" id="presumptive_new_tax">₹1,01,400</span></div>
+          <div class="stat-row"><span>Old Regime Tax (without deductions):</span><span class="mono-val val-rose" id="presumptive_old_tax">₹1,95,000</span></div>
+          <div class="stat-row total"><span>Effective Tax Rate on Turnover:</span><span class="mono-val val-emerald" id="presumptive_effective_rate">4.06%</span></div>
+          <div class="inhand-box" style="border-color: var(--emerald); margin-top: 14px;">
+            <span style="font-weight: 700;">Net Retained Earnings:</span>
+            <span class="mono-val val-emerald" id="presumptive_inhand">₹23,98,600</span>
+          </div>
+        </div>
+
+        <div class="advisor-card">
+          <div class="advisor-icon">🛡️</div>
+          <div class="advisor-content">
+            <h4>No Bookkeeping & No Tax Audit Required</h4>
+            <p>Under Section 44ADA, you are legally deemed to have spent 50% on expenses. You do not need to preserve bills, receipts, or hire an auditor for Sec 44AB compliance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 5: LEGAL TAX SAVER & ADVISOR                              -->
+  <!-- ============================================================== -->
+  <div id="tab-advisor" class="tab-content">
+    <!-- Top 3D Recessed Savings Meter -->
+    <div class="winner-banner" style="margin-bottom: 20px;">
+      <div>
+        <div class="winner-title">🛡️ Legal Tax Saving Blueprint & Optimizer</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">
+          100% legal, court-tested strategies under the Income Tax Act, 1961 & Union Budget 2024 to minimize tax safely.
+        </div>
+      </div>
+      <div style="text-align: right;">
+        <div class="winner-savings" id="webLegalTotalSavings">Save ₹0 / yr</div>
+        <div style="font-size: 0.85rem; color: var(--accent); font-family: 'JetBrains Mono', monospace;" id="webLegalMonthlySavings">(₹0 / month)</div>
+      </div>
+    </div>
+
+    <!-- Actions Bar -->
+    <div style="display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;">
+      <button class="btn btn-outline" onclick="selectAllLegalStrategiesWeb()">⚡ Select All (10 Strategies)</button>
+      <button class="btn btn-outline" onclick="resetLegalStrategiesWeb()">🔄 Reset to Recommended</button>
+      <button class="btn btn-accent" onclick="copyLegalPlanWeb()">📋 Copy My Legal Tax Plan</button>
+    </div>
+
+    <!-- 2 Column Interactive Grid -->
+    <div class="grid-2-equal">
+      <!-- Left Column: Strategy Checklist -->
+      <div class="card-3d">
+        <div class="card-title">📋 Select Strategies You Can Claim</div>
+        <div id="legalStrategiesListWeb" style="display: flex; flex-direction: column; gap: 10px;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Right Column: Statutory Details & Document Checklist -->
+      <div class="card-3d">
+        <div class="card-title">🔍 Statutory Section & Document Checklist</div>
+        <div id="legalStrategyDetailWeb" class="regime-pod" style="min-height: 480px;">
+          <!-- Dynamically populated with active strategy -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Breakeven & Old vs New Recommendation -->
+    <div class="grid-2-equal" style="margin-top: 16px;">
+      <div class="card-3d">
+        <div class="card-title">🎯 Breakeven Deductions Analysis</div>
+        <div class="regime-pod">
+          <div class="stat-row"><span>Gross Income:</span><span class="mono-val val-accent" id="adv_gross">₹15,00,000</span></div>
+          <div class="stat-row"><span>Current Claimed Deductions:</span><span class="mono-val" id="adv_current_ded">₹2,25,000</span></div>
+          <div class="stat-row"><span>Exact Breakeven Deductions:</span><span class="mono-val val-amber" id="adv_breakeven">₹3,75,000</span></div>
+          <div class="stat-row total"><span>Deduction Gap to Beat New Regime:</span><span class="mono-val val-rose" id="adv_gap">₹1,50,000</span></div>
+        </div>
+        <div class="winner-banner" id="adv_verdict_banner" style="margin-top: 14px;">
+          <div>
+            <div class="winner-title" id="adv_verdict_title">✨ NEW REGIME RECOMMENDED</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="adv_verdict_desc">You save ₹38,400 with zero investment lock-ins!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-3d">
+        <div class="card-title">⚖️ Legal Tax Planning vs Tax Evasion</div>
+        <div class="advisor-card">
+          <div class="advisor-icon">🏛️</div>
+          <div class="advisor-content">
+            <h4>Tax Planning is 100% Legal & Encouraged</h4>
+            <p>The Supreme Court of India in <em>Union of India vs Azadi Bachao Andolan</em> upheld that citizens have the legitimate right to arrange their financial affairs within the framework of law to minimize tax liability.</p>
+          </div>
+        </div>
+        <div class="advisor-card">
+          <div class="advisor-icon">🛡️</div>
+          <div class="advisor-content">
+            <h4>Zero Bogus Claims & Audit Protection</h4>
+            <p>Every strategy in this blueprint relies strictly on statutory exemptions (Sec 10, Sec 24b, Sec 80CCD, Sec 44ADA) backed by valid bank trails and agreements to keep you 100% protected against scrutiny notices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 6: CTC TO IN-HAND SALARY ANALYZER                         -->
+  <!-- ============================================================== -->
+  <div id="tab-salary" class="tab-content">
+    <div class="grid-2">
+      <div class="card-3d">
+        <div class="card-title">🏢 Salary & Compensation Structure</div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Annual CTC Offered (₹)</span><span class="mono-val val-accent" id="lblCtcFormatted">₹15,00,000</span></div>
+          <input type="number" id="ctc_input" class="input-box" value="1500000" oninput="calculateSalaryAnalysis()">
+          <input type="range" id="rngCtc" class="slider" min="300000" max="10000000" step="50000" value="1500000" oninput="onCtcSlider(this.value)">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Basic Salary Percentage</span><span class="mono-val" id="lblBasicPct">50%</span></div>
+          <input type="range" id="basic_pct" class="slider" min="30" max="60" step="5" value="50" oninput="calculateSalaryAnalysis()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>HRA Percentage</span><span class="mono-val" id="lblHraPct">20%</span></div>
+          <input type="range" id="hra_pct" class="slider" min="10" max="40" step="5" value="20" oninput="calculateSalaryAnalysis()">
+        </div>
+
+        <div class="form-group">
+          <div class="form-label"><span>Employee Provident Fund (EPF)</span></div>
+          <select id="epf_option" class="theme-select" style="width: 100%;" onchange="calculateSalaryAnalysis()">
+            <option value="capped">Capped Statutory PF (₹1,800/month = ₹21,600/yr)</option>
+            <option value="actual">Actual 12% of Basic Salary</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card-3d">
+        <div class="card-title">🧾 Estimated Monthly In-Hand Pay Slip</div>
+
+        <div class="regime-grid">
+          <div class="inhand-box" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">✨ New Regime Monthly In-Hand:</span>
+            <span class="mono-val val-emerald" style="font-size: 1.4rem;" id="slip_new_monthly">₹1,11,500</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);" id="slip_new_annual">₹13,38,000 / year</span>
+          </div>
+
+          <div class="inhand-box" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">🏛️ Old Regime Monthly In-Hand:</span>
+            <span class="mono-val val-accent" style="font-size: 1.4rem;" id="slip_old_monthly">₹1,08,250</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);" id="slip_old_annual">₹12,99,000 / year</span>
+          </div>
+        </div>
+
+        <!-- Breakdown Table -->
+        <table class="salary-table">
+          <thead>
+            <tr><th>Component</th><th>Annual Amount (₹)</th><th>Monthly Amount (₹)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Basic Salary</td><td class="mono-val" id="sal_basic_yr">₹7,50,000</td><td class="mono-val" id="sal_basic_mo">₹62,500</td></tr>
+            <tr><td>House Rent Allowance (HRA)</td><td class="mono-val" id="sal_hra_yr">₹3,00,000</td><td class="mono-val" id="sal_hra_mo">₹25,000</td></tr>
+            <tr><td>Special Allowance & Perquisites</td><td class="mono-val" id="sal_special_yr">₹4,28,400</td><td class="mono-val" id="sal_special_mo">₹35,700</td></tr>
+            <tr><td>Employee Provident Fund (EPF)</td><td class="mono-val val-rose" id="sal_pf_yr">- ₹21,600</td><td class="mono-val val-rose" id="sal_pf_mo">- ₹1,800</td></tr>
+            <tr><td>Professional Tax (PT)</td><td class="mono-val val-rose">- ₹2,400</td><td class="mono-val val-rose">- ₹200</td></tr>
+            <tr><td>Income Tax TDS (New Regime)</td><td class="mono-val val-rose" id="sal_tds_yr">- ₹1,40,400</td><td class="mono-val val-rose" id="sal_tds_mo">- ₹11,700</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- TAB 7: WEALTH CALCULATORS (SIP / NPS / PPF / EMI)              -->
+  <!-- ============================================================== -->
+  <div id="tab-wealth" class="tab-content">
+    <div class="card-3d">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="switchWealthTab('sip', this)">📈 SIP Wealth Creator</button>
+        <button class="sub-tab-btn" onclick="switchWealthTab('lumpsum', this)">💰 Lumpsum Growth</button>
+        <button class="sub-tab-btn" onclick="switchWealthTab('ppf', this)">🛡️ PPF (15-Year EEE)</button>
+        <button class="sub-tab-btn" onclick="switchWealthTab('nps', this)">🌴 NPS Pension Corpus</button>
+        <button class="sub-tab-btn" onclick="switchWealthTab('emi', this)">🏠 Home Loan EMI</button>
+      </div>
+
+      <!-- SIP Calculator -->
+      <div id="wealth-sip" class="grid-2-equal">
+        <div>
+          <div class="form-group">
+            <div class="form-label"><span>Monthly Investment (₹)</span><span class="mono-val val-accent" id="lblSipMonthly">₹15,000</span></div>
+            <input type="number" id="sip_amount" class="input-box" value="15000" oninput="calculateSIP()">
+            <input type="range" id="rngSipAmount" class="slider" min="1000" max="200000" step="1000" value="15000" oninput="onSipSlider(this.value)">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label"><span>Expected Return Rate (CAGR %)</span><span class="mono-val" id="lblSipRate">12.5%</span></div>
+            <input type="range" id="sip_rate" class="slider" min="5" max="25" step="0.5" value="12.5" oninput="calculateSIP()">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label"><span>Investment Horizon (Years)</span><span class="mono-val" id="lblSipYears">15 Years</span></div>
+            <input type="range" id="sip_years" class="slider" min="1" max="40" step="1" value="15" oninput="calculateSIP()">
+          </div>
+        </div>
+
+        <div>
+          <div class="regime-pod winner">
+            <div class="stat-row"><span>Total Amount Invested:</span><span class="mono-val" id="sip_invested">₹27,00,000</span></div>
+            <div class="stat-row"><span>Estimated Wealth Generated:</span><span class="mono-val val-emerald" id="sip_gains">₹49,97,490</span></div>
+            <div class="stat-row total"><span>Total Maturity Value:</span><span class="mono-val val-emerald" style="font-size: 1.4rem;" id="sip_total">₹76,97,490</span></div>
+          </div>
+          <div class="chart-container" style="height: 220px;">
+            <canvas id="chartSipDistribution"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lumpsum Calculator -->
+      <div id="wealth-lumpsum" class="grid-2-equal" style="display:none;">
+        <div>
+          <div class="form-group">
+            <div class="form-label"><span>Total Lumpsum Investment (₹)</span></div>
+            <input type="number" id="lump_amount" class="input-box" value="500000" oninput="calculateLumpsum()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Expected CAGR (%)</span><span class="mono-val" id="lblLumpRate">12%</span></div>
+            <input type="range" id="lump_rate" class="slider" min="5" max="25" step="0.5" value="12" oninput="calculateLumpsum()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Time Period (Years)</span><span class="mono-val" id="lblLumpYears">10 Years</span></div>
+            <input type="range" id="lump_years" class="slider" min="1" max="30" step="1" value="10" oninput="calculateLumpsum()">
+          </div>
+        </div>
+        <div>
+          <div class="regime-pod winner">
+            <div class="stat-row"><span>Principal Invested:</span><span class="mono-val" id="lump_invested">₹5,00,000</span></div>
+            <div class="stat-row"><span>Estimated Wealth Gains:</span><span class="mono-val val-emerald" id="lump_gains">₹10,52,924</span></div>
+            <div class="stat-row total"><span>Maturity Value:</span><span class="mono-val val-emerald" style="font-size: 1.4rem;" id="lump_total">₹15,52,924</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PPF Calculator -->
+      <div id="wealth-ppf" class="grid-2-equal" style="display:none;">
+        <div>
+          <div class="form-group">
+            <div class="form-label"><span>Annual Deposit (₹, max ₹1.5L)</span></div>
+            <input type="number" id="ppf_deposit" class="input-box" value="150000" max="150000" oninput="calculatePPF()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Government Interest Rate (Annual)</span></div>
+            <input type="text" class="input-box" value="7.1% (Govt Guaranteed)" readonly>
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Lock-in Tenure</span></div>
+            <input type="text" class="input-box" value="15 Years (Extendable in 5-yr blocks)" readonly>
+          </div>
+        </div>
+        <div>
+          <div class="regime-pod winner">
+            <div class="stat-row"><span>Total Invested (15 yrs):</span><span class="mono-val" id="ppf_invested">₹22,50,000</span></div>
+            <div class="stat-row"><span>Guaranteed Tax-Free Interest:</span><span class="mono-val val-emerald" id="ppf_interest">₹18,18,209</span></div>
+            <div class="stat-row total"><span>Maturity Value (EEE Tax-Free):</span><span class="mono-val val-emerald" style="font-size: 1.4rem;" id="ppf_total">₹40,68,209</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NPS Pension Calculator -->
+      <div id="wealth-nps" class="grid-2-equal" style="display:none;">
+        <div>
+          <div class="form-group">
+            <div class="form-label"><span>Monthly NPS Contribution (₹)</span></div>
+            <input type="number" id="nps_monthly" class="input-box" value="10000" oninput="calculateNPS()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Current Age (Years)</span><span class="mono-val" id="lblNpsAge">28 Years</span></div>
+            <input type="range" id="nps_age" class="slider" min="18" max="55" step="1" value="28" oninput="calculateNPS()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Expected NPS Return (%)</span><span class="mono-val" id="lblNpsRate">10%</span></div>
+            <input type="range" id="nps_rate" class="slider" min="8" max="14" step="0.5" value="10" oninput="calculateNPS()">
+          </div>
+        </div>
+        <div>
+          <div class="regime-pod winner">
+            <div class="stat-row"><span>Retirement Corpus at Age 60:</span><span class="mono-val val-emerald" style="font-size: 1.25rem;" id="nps_corpus">₹2,84,95,210</span></div>
+            <div class="stat-row"><span>60% Lump Sum Withdrawal (100% Tax-Free):</span><span class="mono-val" id="nps_lumpsum">₹1,70,97,126</span></div>
+            <div class="stat-row total"><span>Estimated Monthly Pension (from 40% Annuity):</span><span class="mono-val val-accent" style="font-size: 1.35rem;" id="nps_pension">₹56,990/month</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan EMI Calculator -->
+      <div id="wealth-emi" class="grid-2-equal" style="display:none;">
+        <div>
+          <div class="form-group">
+            <div class="form-label"><span>Loan Amount (₹)</span></div>
+            <input type="number" id="emi_principal" class="input-box" value="4000000" oninput="calculateEMI()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Interest Rate (% per annum)</span><span class="mono-val" id="lblEmiRate">8.5%</span></div>
+            <input type="range" id="emi_rate" class="slider" min="6" max="18" step="0.1" value="8.5" oninput="calculateEMI()">
+          </div>
+          <div class="form-group">
+            <div class="form-label"><span>Loan Tenure (Years)</span><span class="mono-val" id="lblEmiYears">20 Years</span></div>
+            <input type="range" id="emi_years" class="slider" min="1" max="30" step="1" value="20" oninput="calculateEMI()">
+          </div>
+        </div>
+        <div>
+          <div class="regime-pod winner">
+            <div class="stat-row"><span>Monthly EMI Payment:</span><span class="mono-val val-rose" style="font-size: 1.35rem;" id="emi_monthly">₹34,713/mo</span></div>
+            <div class="stat-row"><span>Principal Borrowed:</span><span class="mono-val" id="emi_principal_disp">₹40,00,000</span></div>
+            <div class="stat-row"><span>Total Interest Payable:</span><span class="mono-val val-amber" id="emi_interest">₹43,31,102</span></div>
+            <div class="stat-row total"><span>Total Amount to Repay:</span><span class="mono-val" id="emi_total">₹83,31,102</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg">Notification</div>
+
+  <!-- Footer -->
+  <footer>
+    Income Tax Calculator | Compliant with Union Budget 2024 (Finance Act 2024) | ©️ Made By Namandip Raj
+  </footer>
+</div>
+
+<script>
+  let myChart = null;
+  let sipChart = null;
+
+  // Union Budget 2024 Precision Engine
+  function calculateTaxes(income, deductions, category) {
+    const isSalaried = category === 'salaried';
+    const oldStdDed = isSalaried ? 50000 : 0;
+    const newStdDed = isSalaried ? 75000 : 0;
+
+    // OLD REGIME
+    let basicExemption = 250000;
+    if (category === 'senior') basicExemption = 300000;
+    if (category === 'super_senior') basicExemption = 500000;
+
+    const oldTaxable = Math.max(0, income - deductions - oldStdDed);
+    let oldSlabTax = 0;
+    if (oldTaxable > basicExemption) {
+      if (oldTaxable <= 500000) {
+        oldSlabTax = (oldTaxable - basicExemption) * 0.05;
+      } else if (oldTaxable <= 1000000) {
+        oldSlabTax = (500000 - basicExemption) * 0.05 + (oldTaxable - 500000) * 0.20;
+      } else {
+        oldSlabTax = (500000 - basicExemption) * 0.05 + 500000 * 0.20 + (oldTaxable - 1000000) * 0.30;
+      }
+    }
+
+    let oldRebate = 0;
+    if (oldTaxable <= 500000) {
+      oldRebate = Math.min(oldSlabTax, 12500);
+      oldSlabTax = Math.max(0, oldSlabTax - oldRebate);
+    }
+
+    const oldCess = Math.round(oldSlabTax * 0.04);
+    const oldTotalTax = oldSlabTax + oldCess;
+
+    // NEW REGIME (Budget 2024 revised slabs)
+    const newTaxable = Math.max(0, income - newStdDed);
+    let newSlabTax = 0;
+    if (newTaxable > 300000) {
+      if (newTaxable <= 700000) {
+        newSlabTax = (newTaxable - 300000) * 0.05;
+      } else if (newTaxable <= 1000000) {
+        newSlabTax = 400000 * 0.05 + (newTaxable - 700000) * 0.10;
+      } else if (newTaxable <= 1200000) {
+        newSlabTax = 400000 * 0.05 + 300000 * 0.10 + (newTaxable - 1000000) * 0.15;
+      } else if (newTaxable <= 1500000) {
+        newSlabTax = 400000 * 0.05 + 300000 * 0.10 + 200000 * 0.15 + (newTaxable - 1200000) * 0.20;
+      } else {
+        newSlabTax = 400000 * 0.05 + 300000 * 0.10 + 200000 * 0.15 + 300000 * 0.20 + (newTaxable - 1500000) * 0.30;
+      }
+    }
+
+    let newRebate = 0;
+    if (newTaxable <= 700000) {
+      newRebate = newSlabTax;
+      newSlabTax = 0;
+    } else {
+      // Marginal relief under Section 87A
+      const excess = newTaxable - 700000;
+      if (newSlabTax > excess) {
+        newSlabTax = excess;
+      }
+    }
+
+    const newCess = Math.round(newSlabTax * 0.04);
+    const newTotalTax = newSlabTax + newCess;
+
+    return {
+      income,
+      old: {
+        stdDed: oldStdDed,
+        deductions,
+        taxable: oldTaxable,
+        slabTax: oldSlabTax,
+        rebate: oldRebate,
+        cess: oldCess,
+        totalTax: oldTotalTax,
+        monthlyHand: Math.round((income - oldTotalTax) / 12)
+      },
+      new: {
+        stdDed: newStdDed,
+        deductions: 0,
+        taxable: newTaxable,
+        slabTax: newSlabTax,
+        rebate: newRebate,
+        cess: newCess,
+        totalTax: newTotalTax,
+        monthlyHand: Math.round((income - newTotalTax) / 12)
+      }
+    };
+  }
+
+  function formatINR(val) {
+    return '₹' + Math.round(val).toLocaleString('en-IN');
+  }
+
+  function recalculate() {
+    const income = parseFloat(document.getElementById('txtIncome').value) || 0;
+    const deductions = parseFloat(document.getElementById('txtDeductions').value) || 0;
+    const category = document.getElementById('selCategory').value;
+
+    document.getElementById('lblIncomeFormatted').innerText = formatINR(income);
+    document.getElementById('lblDedFormatted').innerText = formatINR(deductions);
+
+    const res = calculateTaxes(income, deductions, category);
+
+    // Update Old Pod
+    document.getElementById('oldStdDed').innerText = formatINR(res.old.stdDed);
+    document.getElementById('oldOtherDed').innerText = formatINR(res.old.deductions);
+    document.getElementById('oldTaxable').innerText = formatINR(res.old.taxable);
+    document.getElementById('oldSlabTax').innerText = formatINR(res.old.slabTax + res.old.rebate);
+    document.getElementById('oldRebate').innerText = '- ' + formatINR(res.old.rebate);
+    document.getElementById('oldCess').innerText = formatINR(res.old.cess);
+    document.getElementById('oldTotalTax').innerText = formatINR(res.old.totalTax);
+    document.getElementById('oldMonthlyHand').innerText = formatINR(res.old.monthlyHand) + '/mo';
+
+    // Update New Pod
+    document.getElementById('newStdDed').innerText = formatINR(res.new.stdDed);
+    document.getElementById('newTaxable').innerText = formatINR(res.new.taxable);
+    document.getElementById('newSlabTax').innerText = formatINR(res.new.slabTax + res.new.rebate);
+    document.getElementById('newRebate').innerText = '- ' + formatINR(res.new.rebate);
+    document.getElementById('newCess').innerText = formatINR(res.new.cess);
+    document.getElementById('newTotalTax').innerText = formatINR(res.new.totalTax);
+    document.getElementById('newMonthlyHand').innerText = formatINR(res.new.monthlyHand) + '/mo';
+
+    // Banner & Winner
+    const diff = Math.abs(res.old.totalTax - res.new.totalTax);
+    const banner = document.getElementById('winnerBanner');
+    const title = document.getElementById('winnerTitle');
+    const savings = document.getElementById('winnerSavings');
+    const podOld = document.getElementById('podOld');
+    const podNew = document.getElementById('podNew');
+    const badgeOld = document.getElementById('badgeOld');
+    const badgeNew = document.getElementById('badgeNew');
+
+    if (res.new.totalTax < res.old.totalTax) {
+      banner.className = 'winner-banner';
+      title.innerText = '⭐ NEW TAX REGIME WINS!';
+      savings.innerText = 'Save ' + formatINR(diff);
+      savings.style.color = 'var(--emerald)';
+      podNew.className = 'regime-pod winner';
+      podOld.className = 'regime-pod';
+      badgeNew.style.display = 'inline-block';
+      badgeOld.style.display = 'none';
+    } else if (res.old.totalTax < res.new.totalTax) {
+      banner.className = 'winner-banner old-win';
+      title.innerText = '🏆 OLD TAX REGIME WINS!';
+      savings.innerText = 'Save ' + formatINR(diff);
+      savings.style.color = 'var(--amber)';
+      podOld.className = 'regime-pod winner';
+      podNew.className = 'regime-pod';
+      badgeOld.style.display = 'inline-block';
+      badgeNew.style.display = 'none';
+    } else {
+      title.innerText = '⚖️ BOTH REGIMES YIELD EQUAL TAX';
+      savings.innerText = '₹0 Difference';
+      badgeOld.style.display = 'none';
+      badgeNew.style.display = 'none';
+    }
+
+    updateChart(res);
+    updateAdvisor(income, deductions, res);
+  }
+
+  function updateChart(res) {
+    if (!window.Chart) return;
+    const ctx = document.getElementById('chartTaxComparison').getContext('2d');
+
+    const data = {
+      labels: ['Old Tax Regime', 'New Tax Regime (Budget 2024)'],
+      datasets: [{
+        label: 'Tax Liability (₹)',
+        data: [res.old.totalTax, res.new.totalTax],
+        backgroundColor: [
+          res.old.totalTax <= res.new.totalTax ? '#10b981' : '#f43f5e',
+          res.new.totalTax <= res.old.totalTax ? '#10b981' : '#f43f5e'
+        ],
+        borderRadius: 10,
+        borderWidth: 0
+      }]
+    };
+
+    if (myChart) {
+      myChart.data = data;
+      myChart.update();
+    } else {
+      myChart = new Chart(ctx, {
+        type: 'bar',
+        data: data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(255, 255, 255, 0.08)' },
+              ticks: { color: '#94a3b8' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#f1f5f9', font: { weight: 'bold' } }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // --- DEDUCTIONS & HRA STUDIO ---
+  function calculateHraExemption() {
+    const basic = parseFloat(document.getElementById('hra_basic').value) || 0;
+    const received = parseFloat(document.getElementById('hra_received').value) || 0;
+    const rent = parseFloat(document.getElementById('hra_rent').value) || 0;
+    const cityPct = parseFloat(document.getElementById('hra_city').value) || 0.50;
+
+    const cond1 = received;
+    const cond2 = Math.max(0, rent - (0.10 * basic));
+    const cond3 = cityPct * basic;
+
+    const exempt = Math.min(cond1, cond2, cond3);
+    const taxable = Math.max(0, received - exempt);
+
+    document.getElementById('lblHraExempt').innerText = formatINR(exempt);
+    document.getElementById('lblHraTaxable').innerText = formatINR(taxable);
+
+    calculateDeductionStudio();
+  }
+
+  function calculateDeductionStudio() {
+    const d80c = Math.min(150000, parseFloat(document.getElementById('ded_80c').value) || 0);
+    const d80ccd = Math.min(50000, parseFloat(document.getElementById('ded_80ccd').value) || 0);
+    const d80d = Math.min(100000, parseFloat(document.getElementById('ded_80d').value) || 0);
+    const d24b = Math.min(200000, parseFloat(document.getElementById('ded_24b').value) || 0);
+    const d80e = parseFloat(document.getElementById('ded_80e').value) || 0;
+    const dOther = parseFloat(document.getElementById('ded_other').value) || 0;
+
+    const basic = parseFloat(document.getElementById('hra_basic').value) || 0;
+    const received = parseFloat(document.getElementById('hra_received').value) || 0;
+    const rent = parseFloat(document.getElementById('hra_rent').value) || 0;
+    const cityPct = parseFloat(document.getElementById('hra_city').value) || 0.50;
+    const hraExempt = Math.min(received, Math.max(0, rent - 0.10 * basic), cityPct * basic);
+
+    const totalClaim = d80c + d80ccd + d80d + d24b + d80e + dOther + hraExempt;
+    document.getElementById('lblTotalDeductionsClaim').innerText = formatINR(totalClaim);
+  }
+
+  function applyDeductionsToDashboard() {
+    calculateDeductionStudio();
+    const strVal = document.getElementById('lblTotalDeductionsClaim').innerText.replace(/[₹,]/g, '');
+    const num = parseFloat(strVal) || 0;
+    document.getElementById('txtDeductions').value = num;
+    recalculate();
+    switchTab('dashboard');
+    showToast(`Applied ${formatINR(num)} Deductions to Live Dashboard!`);
+  }
+
+  // --- CAPITAL GAINS STUDIO ---
+  function calculateCapitalGains() {
+    const stcg = parseFloat(document.getElementById('cg_stcg').value) || 0;
+    const ltcg = parseFloat(document.getElementById('cg_ltcg').value) || 0;
+    const prop = parseFloat(document.getElementById('cg_property').value) || 0;
+    const debt = parseFloat(document.getElementById('cg_debt').value) || 0;
+
+    const taxStcg = stcg * 0.20;
+    const taxableLtcg = Math.max(0, ltcg - 125000);
+    const taxLtcg = taxableLtcg * 0.125;
+    const taxProp = prop * 0.125;
+    const taxDebt = debt * 0.30; // Approx 30% slab
+
+    const subTotal = taxStcg + taxLtcg + taxProp + taxDebt;
+    const cess = Math.round(subTotal * 0.04);
+    const totalCgTax = subTotal + cess;
+    const netProfit = (stcg + ltcg + prop + debt) - totalCgTax;
+
+    document.getElementById('cg_tax_stcg').innerText = formatINR(taxStcg);
+    document.getElementById('cg_taxable_ltcg').innerText = formatINR(taxableLtcg);
+    document.getElementById('cg_tax_ltcg').innerText = formatINR(taxLtcg);
+    document.getElementById('cg_tax_prop').innerText = formatINR(taxProp);
+    document.getElementById('cg_cess').innerText = formatINR(cess);
+    document.getElementById('cg_total_tax').innerText = formatINR(totalCgTax);
+    document.getElementById('cg_net_profit').innerText = formatINR(netProfit);
+  }
+
+  // --- PRESUMPTIVE TAXATION ---
+  function calculatePresumptive() {
+    const receipts = parseFloat(document.getElementById('presumptive_receipts').value) || 0;
+    const scheme = document.getElementById('presumptive_scheme').value;
+    let rate = 0.50;
+    if (scheme === '44ad_digital') rate = 0.06;
+    if (scheme === '44ad_cash') rate = 0.08;
+
+    const deemedExp = receipts * (1 - rate);
+    const deemedTaxable = receipts * rate;
+
+    // Self-employed tax under New Regime
+    const newRes = calculateTaxes(deemedTaxable, 0, 'self_employed');
+    const oldRes = calculateTaxes(deemedTaxable, 0, 'self_employed');
+
+    const effectiveRate = ((newRes.new.totalTax / receipts) * 100).toFixed(2);
+    const inHand = receipts - newRes.new.totalTax;
+
+    document.getElementById('presumptive_gross').innerText = formatINR(receipts);
+    document.getElementById('presumptive_exp').innerText = '- ' + formatINR(deemedExp);
+    document.getElementById('presumptive_taxable').innerText = formatINR(deemedTaxable);
+    document.getElementById('presumptive_new_tax').innerText = formatINR(newRes.new.totalTax);
+    document.getElementById('presumptive_old_tax').innerText = formatINR(oldRes.old.totalTax);
+    document.getElementById('presumptive_effective_rate').innerText = `${effectiveRate}%`;
+    document.getElementById('presumptive_inhand').innerText = formatINR(inHand);
+  }
+
+  function setPresumptive(val) {
+    document.getElementById('presumptive_receipts').value = val;
+    document.getElementById('rngPresumptive').value = val;
+    calculatePresumptive();
+  }
+
+  function onPresumptiveSlider(val) {
+    document.getElementById('presumptive_receipts').value = val;
+    calculatePresumptive();
+  }
+
+  // --- AI ADVISOR ---
+  function updateAdvisor(income, deductions, res) {
+    document.getElementById('adv_gross').innerText = formatINR(income);
+    document.getElementById('adv_current_ded').innerText = formatINR(deductions);
+
+    // Approximate breakeven search
+    let breakeven = 0;
+    for (let d = 0; d <= income; d += 10000) {
+      const trial = calculateTaxes(income, d, 'salaried');
+      if (trial.old.totalTax <= res.new.totalTax) {
+        breakeven = d;
+        break;
+      }
+    }
+    document.getElementById('adv_breakeven').innerText = formatINR(breakeven);
+
+    const gap = Math.max(0, breakeven - deductions);
+    document.getElementById('adv_gap').innerText = formatINR(gap);
+
+    const banner = document.getElementById('adv_verdict_banner');
+    const title = document.getElementById('adv_verdict_title');
+    const desc = document.getElementById('adv_verdict_desc');
+
+    if (res.new.totalTax < res.old.totalTax) {
+      banner.className = 'winner-banner';
+      title.innerText = '✨ NEW REGIME RECOMMENDED';
+      desc.innerText = `You save ${formatINR(res.old.totalTax - res.new.totalTax)} with zero investment lock-ins! To switch to Old Regime, you would need ${formatINR(gap)} more deductions.`;
+    } else {
+      banner.className = 'winner-banner old-win';
+      title.innerText = '🏆 OLD REGIME RECOMMENDED';
+      desc.innerText = `Your deductions of ${formatINR(deductions)} are high enough to save ${formatINR(res.new.totalTax - res.old.totalTax)} compared to New Regime!`;
+    }
+
+    renderLegalStrategiesWeb(income);
+  }
+
+  // --- LEGAL TAX SAVING BLUEPRINT (WEB) ---
+  const legalStrategiesWebData = [
+    {
+      id: 'sec_80ccd_2',
+      title: '🏢 Section 80CCD(2) Corporate NPS (14% Basic)',
+      section: 'Section 80CCD(2) of Income Tax Act, 1961',
+      regime: 'BOTH New & Old Regimes (Finance Act 2024)',
+      cap: '14% of Basic Salary',
+      how: 'Ask employer/HR to restructure up to 14% of Basic directly into NPS Tier-1. This is 100% tax-free in both New and Old regimes under Budget 2024!',
+      checklist: ['Enroll in Employer Corporate NPS', 'Provide active NPS PRAN', 'Ensure within 14% of Basic+DA'],
+      legal: 'Income Tax Act Sec 80CCD(2) amended by Finance Act 2024.',
+      calcSavings: (inc, rate) => Math.round((inc * 0.40 * 0.14) * rate)
+    },
+    {
+      id: 'hra_parents',
+      title: '🏠 Legal HRA Rent Payment to Parents',
+      section: 'Section 10(13A) & Rule 2A',
+      regime: 'Old Tax Regime',
+      cap: 'Actual rent paid minus 10% of basic',
+      how: 'If living in parent-owned home, pay rent via bank transfers and claim HRA exemption. Parents declare rental income and claim 30% statutory repair deduction (Sec 24a).',
+      checklist: ['Parent must be registered property owner', 'Notarized Rental Agreement', 'Monthly Bank Transfers / UPI', 'Rent receipts with parent PAN if > ₹1L/yr'],
+      legal: 'ITAT rulings: Bajrang Prasad Ramdharani vs ACIT, Meena Vaswani vs ITO.',
+      calcSavings: (inc, rate) => Math.round(300000 * rate)
+    },
+    {
+      id: 'tax_free_perks',
+      title: '💳 Tax-Free Reimbursements & Food Vouchers',
+      section: 'Rule 3 & Section 10(14)',
+      regime: 'Old Regime & Non-perquisite Allowances in New',
+      cap: 'Up to ₹60,000 – ₹80,000 / year',
+      how: 'Convert taxable special allowance into Meal coupons (₹26.4k), Postpaid Internet/Phone (₹24k), and Technical Books/Journals (₹12k).',
+      checklist: ['Opt into employer Flexi-Benefit Basket', 'Submit official broadband/mobile postpaid bills', 'Submit book purchase invoices'],
+      legal: 'Rule 3(7)(iii) for meal coupons; Rule 3(7)(ix) for official telephone/internet.',
+      calcSavings: (inc, rate) => Math.round(62400 * rate)
+    },
+    {
+      id: 'sec_80ccd_1b',
+      title: '🛡️ Section 80CCD(1B) Dedicated Self NPS',
+      section: 'Section 80CCD(1B)',
+      regime: 'Old Tax Regime',
+      cap: '₹50,000 per financial year',
+      how: 'Invest ₹50,000 in NPS Tier-1. This is strictly over and above the ₹1.5L 80C limit, slashing ₹15,600 tax in the 30% slab.',
+      checklist: ['Deposit ₹50,000 in NPS Tier 1 before March 31', 'Download NPS Statement of Transaction (SOT)', 'Claim under 80CCD(1B) in ITR'],
+      legal: 'Section 80CCD(1B) enacted via Finance Act 2015.',
+      calcSavings: (inc, rate) => Math.round(50000 * rate)
+    },
+    {
+      id: 'sec_80d_health',
+      title: '🏥 Section 80D Health Insurance for Family & Parents',
+      section: 'Section 80D',
+      regime: 'Old Tax Regime',
+      cap: 'Up to ₹75,000 (Family + Senior Parents)',
+      how: 'Claim up to ₹25,000 premium for self/family, plus ₹50,000 if paying for senior citizen parents (age 60+). Also includes ₹5,000 preventive health checkups.',
+      checklist: ['Pay premiums through banking channels (no cash)', 'Download Section 80D certificate from insurer', 'Claim preventive health checkup'],
+      legal: 'Section 80D of Income Tax Act, 1961.',
+      calcSavings: (inc, rate) => Math.round(75000 * rate)
+    },
+    {
+      id: 'joint_home_loan',
+      title: '🏡 Joint Home Loan Doubling Strategy',
+      section: 'Section 24(b) & Section 80C',
+      regime: 'Old Tax Regime',
+      cap: 'Double limit: ₹4L interest + ₹3L principal',
+      how: 'Buy home jointly with spouse as co-borrowers & co-owners. Both claim up to ₹2L interest (total ₹4L) + ₹1.5L each in principal under 80C (total ₹3L).',
+      checklist: ['Both registered as co-owners in title deed', 'Both listed as co-borrowers in bank loan', 'Repay EMIs proportionally from respective accounts'],
+      legal: 'Section 24(b) & Section 26 of Income Tax Act.',
+      calcSavings: (inc, rate) => Math.round(200000 * rate)
+    },
+    {
+      id: 'ltcg_harvesting',
+      title: '📈 Annual Equity LTCG Harvesting (Budget 2024)',
+      section: 'Section 112A',
+      regime: 'Capital Gains (Both Regimes)',
+      cap: '₹1,25,000 annual exemption limit',
+      how: 'Under Budget 2024, equity LTCG up to ₹1,25,000 is 100% tax-free every year. Sell gain-bearing equities before March 31 to harvest profit tax-free, then repurchase to reset cost basis!',
+      checklist: ['Check holdings held > 1 year', 'Realize gains up to ₹1,25,000 before March 31', 'Repurchase to reset purchase price higher'],
+      legal: 'Section 112A exemption raised to ₹1.25L by Finance Act 2024.',
+      calcSavings: (inc, rate) => 16250
+    },
+    {
+      id: 'tax_loss_harvesting',
+      title: '📉 Tax-Loss Harvesting Before March 31',
+      section: 'Section 70 & 71',
+      regime: 'Capital Gains (Both Regimes)',
+      cap: '100% of realized capital gains',
+      how: 'Sell loss-making stocks/MFs before March 31 to book capital losses and offset realized STCG/LTCG. Unadjusted losses carry forward for 8 financial years!',
+      checklist: ['Identify loss-making stocks in demat', 'Sell before March 31 to book loss', 'File ITR before July 31 due date for 8-yr carry-forward'],
+      legal: 'Sections 70, 71, and 74 of Income Tax Act, 1961.',
+      calcSavings: (inc, rate) => 10400
+    },
+    {
+      id: 'huf_entity',
+      title: '👑 Creation of Hindu Undivided Family (HUF)',
+      section: 'Section 2(31)(ii)',
+      regime: 'Both Regimes (Separate Entity)',
+      cap: 'Separate Basic Exemption (₹2.5L/₹3L) + ₹1.5L 80C',
+      how: 'Married Hindus/Jains/Sikhs can create an HUF with a separate PAN card. Divert ancestral gifts, investments, and rent to the HUF for an entire separate set of tax exemptions!',
+      checklist: ['Draft and register HUF deed', 'Apply for HUF PAN Card', 'Open separate HUF bank account', 'File separate HUF ITR'],
+      legal: 'Section 2(31)(ii) of Income Tax Act, 1961.',
+      calcSavings: (inc, rate) => 52000
+    },
+    {
+      id: 'sec_44ada',
+      title: '💻 Section 44ADA for Consultants & Freelancers',
+      section: 'Section 44ADA',
+      regime: 'Both Regimes (Freelancers/Professionals)',
+      cap: 'Gross receipts up to ₹75 Lakhs',
+      how: 'Independent software engineers, consultants, doctors, and designers declare 50% deemed profit on receipts up to ₹75L with zero book maintenance and zero audit!',
+      checklist: ['Field covered under Sec 44AA(1)', 'Cash receipts <= 5% of gross', 'File ITR-4 Sugam declaring 50%+ profit'],
+      legal: 'Section 44ADA enacted via Finance Act 2016, limit enhanced to ₹75L.',
+      calcSavings: (inc, rate) => Math.round(inc * 0.50 * rate)
+    }
+  ];
+
+  let selectedLegalWebIds = new Set(['sec_80ccd_2', 'hra_parents', 'tax_free_perks', 'sec_80ccd_1b', 'sec_80d_health', 'ltcg_harvesting']);
+  let activeWebDetailId = 'sec_80ccd_2';
+
+  function getMarginalTaxRateWeb(income) {
+    if (income > 1500000) return 0.312;
+    if (income > 1200000) return 0.208;
+    if (income > 1000000) return 0.156;
+    if (income > 700000) return 0.104;
+    return 0.052;
+  }
+
+  function renderLegalStrategiesWeb(income) {
+    if (!income) {
+      income = parseFloat(document.getElementById('txtIncome').value) || 1500000;
+    }
+    const rate = getMarginalTaxRateWeb(income);
+    const container = document.getElementById('legalStrategiesListWeb');
+    if (!container) return;
+
+    let totalSaved = 0;
+    let html = '';
+
+    legalStrategiesWebData.forEach(strat => {
+      const saving = strat.calcSavings(income, rate);
+      strat.currentSaving = saving;
+      const isChecked = selectedLegalWebIds.has(strat.id);
+      if (isChecked) totalSaved += saving;
+
+      html += `
+        <div style="background: var(--well-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s ease;" onclick="showLegalStrategyDetailWeb('${strat.id}')">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 700; flex: 1;">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleLegalStrategyWeb('${strat.id}', event)" style="width: 16px; height: 16px; cursor: pointer;">
+            <span>${strat.title}</span>
+          </label>
+          <span class="mono-val val-emerald" style="font-size: 0.85rem;">+${formatINR(saving)}</span>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    const monthlySaved = Math.round(totalSaved / 12);
+    document.getElementById('webLegalTotalSavings').innerText = 'Save ' + formatINR(totalSaved) + ' / yr';
+    document.getElementById('webLegalMonthlySavings').innerText = '(' + formatINR(monthlySaved) + ' / month)';
+
+    showLegalStrategyDetailWeb(activeWebDetailId);
+  }
+
+  function toggleLegalStrategyWeb(id, ev) {
+    ev.stopPropagation();
+    if (selectedLegalWebIds.has(id)) {
+      selectedLegalWebIds.delete(id);
+    } else {
+      selectedLegalWebIds.add(id);
+    }
+    activeWebDetailId = id;
+    renderLegalStrategiesWeb();
+  }
+
+  function showLegalStrategyDetailWeb(id) {
+    activeWebDetailId = id;
+    const strat = legalStrategiesWebData.find(s => s.id === id) || legalStrategiesWebData[0];
+    const container = document.getElementById('legalStrategyDetailWeb');
+    if (!container) return;
+
+    let checklistHtml = '';
+    strat.checklist.forEach(c => {
+      checklistHtml += `<li style="margin-bottom: 6px; color: var(--text);">${c}</li>`;
+    });
+
+    container.innerHTML = `
+      <div style="font-size: 1.1rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">${strat.title}</div>
+      <div class="stat-row"><span>📌 Statutory Section:</span><span class="mono-val">${strat.section}</span></div>
+      <div class="stat-row"><span>🏛️ Regime:</span><span class="mono-val val-accent">${strat.regime}</span></div>
+      <div class="stat-row"><span>💰 Maximum Limit:</span><span class="mono-val">${strat.cap}</span></div>
+      <div class="stat-row total"><span>⚡ Potential Annual Savings:</span><span class="mono-val val-emerald" style="font-size: 1.15rem;">+${formatINR(strat.currentSaving || 0)}</span></div>
+
+      <div style="margin-top: 16px;">
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--accent);">📖 How It Works Legally:</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">${strat.how}</p>
+
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--emerald);">📑 Mandatory Document Checklist:</div>
+        <ul style="font-size: 0.85rem; padding-left: 20px; line-height: 1.45; margin-bottom: 14px;">
+          ${checklistHtml}
+        </ul>
+
+        <div style="font-size: 0.78rem; color: var(--text-muted); border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 8px;">
+          ⚖️ <strong>Legal Authority:</strong> ${strat.legal}
+        </div>
+      </div>
+    `;
+  }
+
+  function selectAllLegalStrategiesWeb() {
+    legalStrategiesWebData.forEach(s => selectedLegalWebIds.add(s.id));
+    renderLegalStrategiesWeb();
+    showToast('Selected all 10 Legal Tax Saving Strategies!');
+  }
+
+  function resetLegalStrategiesWeb() {
+    selectedLegalWebIds = new Set(['sec_80ccd_2', 'hra_parents', 'tax_free_perks', 'sec_80ccd_1b', 'sec_80d_health', 'ltcg_harvesting']);
+    activeWebDetailId = 'sec_80ccd_2';
+    renderLegalStrategiesWeb();
+    showToast('Reset to recommended strategy blueprint.');
+  }
+
+  function copyLegalPlanWeb() {
+    const inc = document.getElementById('txtIncome').value;
+    const rate = getMarginalTaxRateWeb(parseFloat(inc) || 1500000);
+    let total = 0;
+    let list = [];
+
+    legalStrategiesWebData.forEach(s => {
+      if (selectedLegalWebIds.has(s.id)) {
+        const sav = s.calcSavings(parseFloat(inc) || 1500000, rate);
+        total += sav;
+        list.push(`• ${s.title} (${s.section}) -> Saves: ₹${sav.toLocaleString('en-IN')}\n  Action: ${s.checklist[0]}`);
+      }
+    });
+
+    const text = `🛡️ MY LEGAL TAX SAVING BLUEPRINT (Budget 2024):\nGross Income: ₹${inc}\nTotal Legal Tax Saved: ₹${total.toLocaleString('en-IN')}/year\n\nActive Strategies:\n${list.join('\n\n')}\n\n©️ Made By Namandip Raj | Income Tax Calculator`;
+    navigator.clipboard.writeText(text).then(() => showToast('Legal Tax Saving Action Plan copied!'));
+  }
+
+
+  // --- CTC TO IN-HAND ANALYZER ---
+  function calculateSalaryAnalysis() {
+    const ctc = parseFloat(document.getElementById('ctc_input').value) || 0;
+    const basicPct = parseFloat(document.getElementById('basic_pct').value) || 50;
+    const hraPct = parseFloat(document.getElementById('hra_pct').value) || 20;
+    const epfOpt = document.getElementById('epf_option').value;
+
+    document.getElementById('lblCtcFormatted').innerText = formatINR(ctc);
+    document.getElementById('lblBasicPct').innerText = basicPct + '%';
+    document.getElementById('lblHraPct').innerText = hraPct + '%';
+
+    const basicYr = ctc * (basicPct / 100);
+    const hraYr = ctc * (hraPct / 100);
+    const specialYr = Math.max(0, ctc - basicYr - hraYr);
+
+    let pfYr = 21600;
+    if (epfOpt === 'actual') {
+      pfYr = basicYr * 0.12;
+    }
+    const ptYr = 2400;
+
+    // Taxes
+    const res = calculateTaxes(ctc, 0, 'salaried');
+    const newTaxYr = res.new.totalTax;
+    const oldTaxYr = res.old.totalTax;
+
+    const inhandNewYr = Math.max(0, ctc - pfYr - ptYr - newTaxYr);
+    const inhandOldYr = Math.max(0, ctc - pfYr - ptYr - oldTaxYr);
+
+    document.getElementById('slip_new_monthly').innerText = formatINR(inhandNewYr / 12) + '/mo';
+    document.getElementById('slip_new_annual').innerText = formatINR(inhandNewYr) + ' / year';
+    document.getElementById('slip_old_monthly').innerText = formatINR(inhandOldYr / 12) + '/mo';
+    document.getElementById('slip_old_annual').innerText = formatINR(inhandOldYr) + ' / year';
+
+    document.getElementById('sal_basic_yr').innerText = formatINR(basicYr);
+    document.getElementById('sal_basic_mo').innerText = formatINR(basicYr / 12);
+    document.getElementById('sal_hra_yr').innerText = formatINR(hraYr);
+    document.getElementById('sal_hra_mo').innerText = formatINR(hraYr / 12);
+    document.getElementById('sal_special_yr').innerText = formatINR(specialYr);
+    document.getElementById('sal_special_mo').innerText = formatINR(specialYr / 12);
+    document.getElementById('sal_pf_yr').innerText = '- ' + formatINR(pfYr);
+    document.getElementById('sal_pf_mo').innerText = '- ' + formatINR(pfYr / 12);
+    document.getElementById('sal_tds_yr').innerText = '- ' + formatINR(newTaxYr);
+    document.getElementById('sal_tds_mo').innerText = '- ' + formatINR(newTaxYr / 12);
+  }
+
+  function onCtcSlider(val) {
+    document.getElementById('ctc_input').value = val;
+    calculateSalaryAnalysis();
+  }
+
+  // --- WEALTH CALCULATORS ---
+  function switchWealthTab(type, btn) {
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const types = ['sip', 'lumpsum', 'ppf', 'nps', 'emi'];
+    types.forEach(t => {
+      const el = document.getElementById('wealth-' + t);
+      if (el) el.style.display = (t === type) ? 'grid' : 'none';
+    });
+
+    if (type === 'sip') calculateSIP();
+    if (type === 'lumpsum') calculateLumpsum();
+    if (type === 'ppf') calculatePPF();
+    if (type === 'nps') calculateNPS();
+    if (type === 'emi') calculateEMI();
+  }
+
+  function calculateSIP() {
+    const monthly = parseFloat(document.getElementById('sip_amount').value) || 0;
+    const rate = parseFloat(document.getElementById('sip_rate').value) || 12;
+    const years = parseFloat(document.getElementById('sip_years').value) || 15;
+
+    document.getElementById('lblSipMonthly').innerText = formatINR(monthly);
+    document.getElementById('lblSipRate').innerText = rate + '%';
+    document.getElementById('lblSipYears').innerText = years + ' Years';
+
+    const r = (rate / 100) / 12;
+    const n = years * 12;
+    const invested = monthly * n;
+    const total = monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+    const gains = Math.max(0, total - invested);
+
+    document.getElementById('sip_invested').innerText = formatINR(invested);
+    document.getElementById('sip_gains').innerText = formatINR(gains);
+    document.getElementById('sip_total').innerText = formatINR(total);
+
+    // Update SIP Donut Chart
+    if (window.Chart) {
+      const ctx = document.getElementById('chartSipDistribution').getContext('2d');
+      const chartData = {
+        labels: ['Invested Capital', 'Wealth Gains'],
+        datasets: [{
+          data: [invested, gains],
+          backgroundColor: ['#38bdf8', '#10b981'],
+          borderWidth: 0
+        }]
+      };
+      if (sipChart) {
+        sipChart.data = chartData;
+        sipChart.update();
+      } else {
+        sipChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: chartData,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: '#94a3b8', font: { weight: 'bold' } }
+              }
+            }
+          }
+        });
+      }
+    }
+  }
+
+  function onSipSlider(val) {
+    document.getElementById('sip_amount').value = val;
+    calculateSIP();
+  }
+
+  function calculateLumpsum() {
+    const principal = parseFloat(document.getElementById('lump_amount').value) || 0;
+    const rate = parseFloat(document.getElementById('lump_rate').value) || 12;
+    const years = parseFloat(document.getElementById('lump_years').value) || 10;
+
+    document.getElementById('lblLumpRate').innerText = rate + '%';
+    document.getElementById('lblLumpYears').innerText = years + ' Years';
+
+    const total = principal * Math.pow(1 + (rate / 100), years);
+    const gains = total - principal;
+
+    document.getElementById('lump_invested').innerText = formatINR(principal);
+    document.getElementById('lump_gains').innerText = formatINR(gains);
+    document.getElementById('lump_total').innerText = formatINR(total);
+  }
+
+  function calculatePPF() {
+    const annual = Math.min(150000, parseFloat(document.getElementById('ppf_deposit').value) || 0);
+    const rate = 0.071;
+    let balance = 0;
+    for (let yr = 1; yr <= 15; yr++) {
+      balance = (balance + annual) * (1 + rate);
+    }
+    const invested = annual * 15;
+    const interest = balance - invested;
+
+    document.getElementById('ppf_invested').innerText = formatINR(invested);
+    document.getElementById('ppf_interest').innerText = formatINR(interest);
+    document.getElementById('ppf_total').innerText = formatINR(balance);
+  }
+
+  function calculateNPS() {
+    const monthly = parseFloat(document.getElementById('nps_monthly').value) || 0;
+    const age = parseFloat(document.getElementById('nps_age').value) || 28;
+    const rate = parseFloat(document.getElementById('nps_rate').value) || 10;
+
+    document.getElementById('lblNpsAge').innerText = age + ' Years';
+    document.getElementById('lblNpsRate').innerText = rate + '%';
+
+    const years = Math.max(1, 60 - age);
+    const r = (rate / 100) / 12;
+    const n = years * 12;
+    const corpus = monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+
+    const lumpsum = corpus * 0.60;
+    const annuityCorpus = corpus * 0.40;
+    const monthlyPension = (annuityCorpus * 0.06) / 12; // 6% annuity rate
+
+    document.getElementById('nps_corpus').innerText = formatINR(corpus);
+    document.getElementById('nps_lumpsum').innerText = formatINR(lumpsum);
+    document.getElementById('nps_pension').innerText = formatINR(monthlyPension) + '/mo';
+  }
+
+  function calculateEMI() {
+    const p = parseFloat(document.getElementById('emi_principal').value) || 0;
+    const rate = parseFloat(document.getElementById('emi_rate').value) || 8.5;
+    const years = parseFloat(document.getElementById('emi_years').value) || 20;
+
+    document.getElementById('lblEmiRate').innerText = rate + '%';
+    document.getElementById('lblEmiYears').innerText = years + ' Years';
+
+    const r = (rate / 100) / 12;
+    const n = years * 12;
+    const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const totalAmount = emi * n;
+    const interest = totalAmount - p;
+
+    document.getElementById('emi_monthly').innerText = formatINR(emi) + '/mo';
+    document.getElementById('emi_principal_disp').innerText = formatINR(p);
+    document.getElementById('emi_interest').innerText = formatINR(interest);
+    document.getElementById('emi_total').innerText = formatINR(totalAmount);
+  }
+
+  // --- GENERAL CONTROLS ---
+  function onIncomeInput(val) {
+    document.getElementById('rngIncome').value = val;
+    recalculate();
+  }
+
+  function onSliderChange(val) {
+    document.getElementById('txtIncome').value = val;
+    recalculate();
+  }
+
+  function onDeductionInput() {
+    recalculate();
+  }
+
+  function setIncome(val) {
+    document.getElementById('txtIncome').value = val;
+    document.getElementById('rngIncome').value = val;
+    recalculate();
+  }
+
+  function loadPersona(inc, ded) {
+    document.getElementById('txtIncome').value = inc;
+    document.getElementById('rngIncome').value = inc;
+    document.getElementById('txtDeductions').value = ded;
+    recalculate();
+  }
+
+  function changeTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toastMsg');
+    t.innerText = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function copySummary() {
+    const inc = document.getElementById('txtIncome').value;
+    const oldTax = document.getElementById('oldTotalTax').innerText;
+    const newTax = document.getElementById('newTotalTax').innerText;
+    const text = `🇮🇳 Indian Income Tax Summary (FY 2024-25):\nGross Income: ₹${inc}\nOld Regime Tax: ${oldTax}\nNew Regime Tax: ${newTax}\n©️ Made By Namandip Raj`;
+    navigator.clipboard.writeText(text).then(() => showToast('Summary copied to clipboard!'));
+  }
+
+  function exportPDF() {
+    window.print();
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId)) {
+          b.classList.add('active');
+        }
+      });
+    }
+
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    const target = document.getElementById('tab-' + tabId);
+    if (target) {
+      target.classList.add('active');
+    }
+
+    // Trigger tab-specific calculations
+    if (tabId === 'deductions') calculateDeductionStudio();
+    if (tabId === 'capital_gains') calculateCapitalGains();
+    if (tabId === 'presumptive') calculatePresumptive();
+    if (tabId === 'advisor') renderLegalStrategiesWeb();
+    if (tabId === 'salary') calculateSalaryAnalysis();
+    if (tabId === 'wealth') calculateSIP();
+  }
+
+  // 3D Card Hover Perspective Effect
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const rx = (-y / rect.height) * 7;
+      const ry = (x / rect.width) * 7;
+      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.01)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+  });
+
+  // Initial Calculation on Load
+  window.addEventListener('DOMContentLoaded', () => {
+    recalculate();
+    calculateHraExemption();
+    calculateCapitalGains();
+    calculatePresumptive();
+    calculateSalaryAnalysis();
+    calculateSIP();
+    renderLegalStrategiesWeb();
+  });
+</script>
+
+</body>
+</html>
