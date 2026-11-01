@@ -179,7 +179,6 @@ Switch themes on the fly from the top bar dropdown:
 Income-Tax-Calculator/
 ├── calculator.py               # 🖥️ Main 4K & 3D Desktop GUI Application (Tkinter + Matplotlib 3D)
 ├── main.py                     # 🚀 Primary application launcher entry point
-├── IncomeTaxCalculatorModern.py# 🔄 Backward compatibility launcher
 ├── tax_engine.py               # ⚙️ Pure-Python Union Budget 2024 calculation & legal tax engine
 ├── report_generator.py         # 📑 PDF (fpdf2), Excel (openpyxl), JSON, & Clipboard export engine
 ├── test_tax_engine.py          # 🧪 Comprehensive automated unit test suite (9 tests)
