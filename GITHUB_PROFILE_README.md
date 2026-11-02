@@ -31,17 +31,17 @@
 
 <!-- Social Badges Row with 3D Glowing Aesthetics -->
 <p align="center">
+  <a href="https://portfolio-gamma-seven-58.vercel.app/" target="_blank">
+    <img src="https://img.shields.io/badge/🌐_Portfolio-00F7FF?style=for-the-badge&logo=Vercel&logoColor=black" alt="Portfolio" />
+  </a>
+  <a href="https://www.linkedin.com/in/namandip-raj-48b639250" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0284c7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
   <a href="mailto:namandraj0007@gmail.com">
     <img src="https://img.shields.io/badge/Email-namandraj0007%40gmail.com-00f0ff?style=for-the-badge&logo=gmail&logoColor=black" alt="Email" />
   </a>
   <a href="https://github.com/Namanraj-0007">
     <img src="https://img.shields.io/badge/GitHub-Namanraj--0007-10b981?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://linkedin.com">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0284c7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://github.com/Namanraj-0007?tab=repositories">
-    <img src="https://img.shields.io/badge/Projects-Flagship%20Portfolio-f59e0b?style=for-the-badge&logo=git&logoColor=black" alt="Portfolio" />
   </a>
 </p>
 
@@ -184,12 +184,31 @@ I'm a **Software Engineer & Builder** dedicated to solving intricate computation
 
 </div>
 
+<br/>
+
+<div align="center">
+
+### 🌟 More High-Impact Projects
+
+| Project | Description | Tech Stack | Link |
+| :--- | :--- | :--- | :--- |
+| 🎨 **Designify AI** | AI-powered Figma to clean production-ready React code generator | `React` • `FastAPI` • `Gemini AI` | [Explore ↗](https://github.com/Namanraj-0007) |
+| 🤖 **Intervo** | AI Mock Interview Platform with real-time feedback & resume parsing | `MERN Stack` • `Tailwind` • `AI APIs` | [Explore ↗](https://github.com/Namanraj-0007) |
+| 📄 **NamAI Career Copilot** | AI-driven Resume Analyzer & Intelligent Career Assistant | `React` • `Node.js` • `Groq API` | [Explore ↗](https://github.com/Namanraj-0007) |
+| 🌾 **Crop Yield Prediction** | Machine Learning system for intelligent crop recommendation & yield | `Python` • `Streamlit` • `Scikit-Learn` | [Explore ↗](https://github.com/Namanraj-0007) |
+
+</div>
+
 ---
 
 ## 🐍 GitHub Contribution Grid Eater
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Namanraj-0007/Namanraj-0007/output/github-contribution-grid-snake.svg" alt="Snake animation eating contributions" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Namanraj-0007/Namanraj-0007/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Namanraj-0007/Namanraj-0007/output/github-snake.svg" />
+    <img alt="GitHub Contribution Snake Animation" src="https://raw.githubusercontent.com/Namanraj-0007/Namanraj-0007/output/github-snake-dark.svg" />
+  </picture>
 </div>
 
 ---
@@ -212,7 +231,8 @@ I'm always open to discussing **FinTech innovations**, **3D/4K application archi
 
 [![Gmail](https://img.shields.io/badge/Gmail-namandraj0007%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:namandraj0007@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-Namanraj--0007-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Namanraj-0007)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Naman%20Raj-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Naman%20Raj-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/namandip-raj-48b639250)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live%20Site-00f0ff?style=for-the-badge&logo=vercel&logoColor=black)](https://portfolio-gamma-seven-58.vercel.app/)
 
 <br/>
 
@@ -226,3 +246,4 @@ I'm always open to discussing **FinTech innovations**, **3D/4K application archi
 <sub>⭐ If you find my work inspiring, feel free to explore my repositories and star your favorites!</sub>
 
 </div>
+
